@@ -7,14 +7,12 @@ class TestOsUtils:
         """
         Leaving empty for further use
         """
-        pass
 
     @classmethod
     def teardown_class(cls):
         """
         Leaving empty for further use
         """
-        pass
 
     def test_get_current_path(self):
         result = OsUtils.get_current_path()
@@ -55,8 +53,8 @@ class TestOsUtils:
 
     def test_get_pictures_path_unix(self):
         # Test Unix/Linux path
-        import unittest.mock
         import os
+        import unittest.mock
         from pathlib import Path
 
         with unittest.mock.patch('ddcUtils.os_utils.OsUtils.is_windows', return_value=False):
@@ -84,8 +82,8 @@ class TestOsUtils:
 
     def test_get_downloads_path_unix(self):
         # Test Unix/Linux downloads path
-        import unittest.mock
         import os
+        import unittest.mock
         from pathlib import Path
 
         with unittest.mock.patch('ddcUtils.os_utils.OsUtils.is_windows', return_value=False):
@@ -99,19 +97,17 @@ class TestOsUtils:
         # Test Windows detection with CLI platform
         import unittest.mock
 
-        with unittest.mock.patch('sys.platform', 'cli'):
-            with unittest.mock.patch('os.name', 'nt'):
-                result = OsUtils.is_windows()
-                assert result is True
+        with unittest.mock.patch('sys.platform', 'cli'), unittest.mock.patch('os.name', 'nt'):
+            result = OsUtils.is_windows()
+            assert result is True
 
     def test_is_windows_false_cases(self):
         # Test cases where is_windows should return False
         import unittest.mock
 
-        with unittest.mock.patch('sys.platform', 'linux'):
-            with unittest.mock.patch('os.name', 'posix'):
-                result = OsUtils.is_windows()
-                assert result is False
+        with unittest.mock.patch('sys.platform', 'linux'), unittest.mock.patch('os.name', 'posix'):
+            result = OsUtils.is_windows()
+            assert result is False
 
     def test_get_current_path_type(self):
         # Test that get_current_path returns a Path object

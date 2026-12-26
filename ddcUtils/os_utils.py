@@ -4,7 +4,6 @@ from pathlib import Path
 
 
 class OsUtils:
-
     @staticmethod
     def get_os_name() -> str:
         """

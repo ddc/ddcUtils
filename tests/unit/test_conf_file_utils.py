@@ -1,7 +1,7 @@
 import configparser
 import os
-import tempfile
 import pytest
+import tempfile
 from ddcUtils import ConfFileUtils, constants
 
 
@@ -17,7 +17,6 @@ class TestConfFileUtils:
         """
         Leaving empty for further use
         """
-        pass
 
     def test_get_all_values(self):
         # wrong file path
@@ -195,9 +194,9 @@ class TestConfFileUtils:
 
     def test_set_value_duplicate_option_error(self):
         # Test DuplicateOptionError handling in set_value to cover lines 161-163
-        import unittest.mock
-        import tempfile
         import configparser
+        import tempfile
+        import unittest.mock
 
         with tempfile.NamedTemporaryFile(mode='w', suffix='.ini', delete=False) as f:
             f.write("[section]\nkey=value\n")

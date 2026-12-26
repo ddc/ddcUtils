@@ -1,9 +1,9 @@
 import json
 import os
-from datetime import datetime, timezone
-from pathlib import Path
+from datetime import UTC, datetime
 from ddcUtils import constants
 from ddcUtils.os_utils import OsUtils
+from pathlib import Path
 
 
 class Object:
@@ -22,7 +22,6 @@ class Object:
 
 
 class MiscUtils:
-
     @staticmethod
     def clear_screen() -> None:
         """
@@ -68,7 +67,7 @@ class MiscUtils:
         :return: UTC datetime
         """
 
-        return datetime.now(timezone.utc)
+        return datetime.now(UTC)
 
     @staticmethod
     def convert_datetime_to_str_long(date: datetime) -> str:

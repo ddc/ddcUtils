@@ -1,19 +1,27 @@
 [build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
-[tool.poetry]
+[tool.hatch.build]
+include = ["ddcUtils/**/*"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["ddcUtils"]
+
+[project]
 name = "ddcUtils"
-version = "2.0.0"
+version = "2.0.1"
 description = "Few File Utilities and some OS Functions"
-license = "MIT"
+urls.Repository = "https://github.com/ddc/ddcUtils"
+urls.Homepage = "https://pypi.org/project/ddcUtils"
+license = {text = "MIT"}
 readme = "README.md"
-authors = ["Daniel Costa <danieldcsta@gmail.com>"]
-maintainers = ["Daniel Costa"]
-repository = "https://github.com/ddc/ddcUtils"
-homepage = "https://pypi.org/project/ddcUtils"
-packages = [{include = "ddcUtils"}]
-package-mode = true
+authors = [
+    {name = "Daniel Costa", email = "danieldcsta@gmail.com"},
+]
+maintainers = [
+    {name = "Daniel Costa"},
+]
 keywords = [
     "python3", "python-3", "python",
     "tools", "utility", "utilities",
@@ -25,32 +33,44 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Operating System :: OS Independent",
     "Environment :: Other Environment",
     "Intended Audience :: Developers",
     "Natural Language :: English",
 ]
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.34.2",
+]
 
-[tool.poetry.build]
-script = "build.py"
-generate-setup-file = false
-
-[tool.poetry.group.test]
-optional = true
-
-[tool.poetry.dependencies]
-python = "^3.12"
-requests = "^2.32.4"
-
-[tool.poetry.group.test.dependencies]
-poethepoet = "^0.36.0"
-pytest = "^8.4.1"
-pytest-cov = "^6.2.1"
+[dependency-groups]
+dev = [
+    "poethepoet>=0.49.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
 
 [tool.poe.tasks]
-_test = "python -m pytest -v --cov --cov-report=term --cov-report=xml --junitxml=junit.xml -o junit_family=legacy"
-tests = ["_test"]
-test = ["tests"]
+linter.sequence = [
+  { cmd = "uv run ruff check --fix ." },
+  { cmd = "uv run ruff format ." },
+]
+test-unit.sequence = [
+  { shell = "uv run coverage erase" },
+  { shell = "uv run coverage run --append -m pytest -v tests/unit" },
+  { shell = "uv run coverage report" },
+  { shell = "uv run coverage xml" },
+]
+audit = "uv audit --preview-features audit-command"
+profile = "uv run python -m cProfile -o cprofile_unit.prof -m pytest tests/unit"
+tests.sequence = ["linter", "test-unit"]
+updatedev.sequence = ["linter", { shell = "uv lock --upgrade && uv sync --all-extras --all-groups" }, "audit"]
+build.sequence = ["updatedev", "tests", {shell = "uv build --wheel"}]
 
 [tool.coverage.run]
 omit = [
@@ -78,3 +98,26 @@ skip_covered = false
 [tool.black]
 line-length = 120
 skip-string-normalization = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.format]
+quote-style = "preserve"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP", "S", "SLF"]
+ignore = ["E501", "E402"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"ddcUtils/conf_file_utils.py" = ["SLF001"]
+"ddcUtils/file_utils.py" = ["S113", "S603", "S606", "S607"]
+"ddcUtils/misc_utils.py" = ["S605"]
+"tests/**/*.py" = ["S101", "S105", "S106", "S110", "S311", "S603", "S607", "SLF001", "F841", "B011", "B017"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ddcUtils"]
+no-lines-before = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+no-sections = true

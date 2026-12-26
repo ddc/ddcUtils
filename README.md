@@ -5,7 +5,7 @@ Few File Utilities and some OS Functions
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PyPi](https://img.shields.io/pypi/v/ddcUtils.svg)](https://pypi.python.org/pypi/ddcUtils)
 [![PyPI Downloads](https://static.pepy.tech/badge/ddcUtils)](https://pepy.tech/projects/ddcUtils)
-[![codecov](https://codecov.io/gh/ddc/ddcUtils/graph/badge.svg?token=QsjwsmYzgD)](https://codecov.io/gh/ddc/ddcUtils)
+[![SonarCloud Coverage](https://img.shields.io/sonar/coverage/ddc_ddcUtils?server=https%3A%2F%2Fsonarcloud.io&style=plastic&logo=sonarqubecloud&logoColor=white)](https://sonarcloud.io/component_measures?id=ddc_ddcUtils&metric=coverage)
 [![CI/CD Pipeline](https://github.com/ddc/ddcUtils/actions/workflows/workflow.yml/badge.svg)](https://github.com/ddc/ddcUtils/actions/workflows/workflow.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ddc_ddcUtils&metric=alert_status)](https://sonarcloud.io/dashboard?id=ddc_ddcUtils)  
 [![Build Status](https://img.shields.io/endpoint.svg?url=https%3A//actions-badge.atrox.dev/ddc/ddcUtils/badge?ref=main&label=build&logo=none)](https://actions-badge.atrox.dev/ddc/ddcUtils/goto?ref=main)
@@ -232,8 +232,10 @@ print(success)  # True
 
 # Copy directory ignoring certain patterns
 import shutil
-success = fu.copy_dir("/path/to/source_dir", "/path/to/destination_dir", 
-                     ignore=shutil.ignore_patterns('*.tmp', '*.log'))
+
+success = fu.copy_dir(
+    "/path/to/source_dir", "/path/to/destination_dir", ignore=shutil.ignore_patterns('*.tmp', '*.log')
+)
 print(success)  # True
 ```
 
@@ -246,17 +248,11 @@ from ddcUtils import FileUtils
 
 fu = FileUtils()
 # Download file from URL
-success = fu.download_file(
-    "https://example.com/data/file.csv", 
-    "/local/path/downloaded_file.csv"
-)
+success = fu.download_file("https://example.com/data/file.csv", "/local/path/downloaded_file.csv")
 print(success)  # True
 
 # Download image
-success = fu.download_file(
-    "https://example.com/images/photo.jpg", 
-    "/local/images/photo.jpg"
-)
+success = fu.download_file("https://example.com/images/photo.jpg", "/local/images/photo.jpg")
 print(success)  # True
 ```
 
@@ -331,7 +327,7 @@ obj.age = 30
 obj.email = "john@example.com"
 
 print(obj.name)  # "John Doe"
-print(obj.age)   # 30
+print(obj.age)  # 30
 
 # Use as configuration object
 config = Object()
@@ -599,6 +595,7 @@ print(pictures_dir)  # "/home/user/Pictures" or "C:\\Users\\User\\Pictures"
 
 # Use for saving images
 from ddcUtils import FileUtils
+
 fu = FileUtils()
 
 # Download image to Pictures folder
@@ -622,6 +619,7 @@ print(downloads_dir)  # "/home/user/Downloads" or "C:\\Users\\User\\Downloads"
 
 # Use for file downloads
 from ddcUtils import FileUtils
+
 fu = FileUtils()
 
 # Download file to Downloads folder
@@ -640,12 +638,12 @@ if fu.is_older_than_x_days(downloads_dir, 30):
 
 ### Building from Source
 ```shell
-poetry build -f wheel
+uv build --wheel
 ```
 
 ### Running Tests
 ```shell
-poetry update --with test
+uv sync --all-extras --all-groups
 poe tests
 ```
 
@@ -660,5 +658,5 @@ Released under the [MIT License](LICENSE)
 If you find this project helpful, consider supporting development:
 
 - [GitHub Sponsor](https://github.com/sponsors/ddc)
-- [ko-fi](https://ko-fi.com/ddcsta)
+- [ko-fi](https://ko-fi.com/ddc)
 - [PayPal](https://www.paypal.com/ncp/payment/6G9Z78QHUD4RJ)
