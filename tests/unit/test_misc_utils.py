@@ -1,6 +1,6 @@
 import subprocess
-from datetime import datetime, timezone
-from ddcUtils import constants, MiscUtils, Object
+from datetime import UTC, datetime
+from ddcUtils import MiscUtils, Object, constants
 
 
 class TestMiscUtils:
@@ -9,22 +9,20 @@ class TestMiscUtils:
         """
         Leaving empty for further use
         """
-        pass
 
     @classmethod
     def teardown_class(cls):
         """
         Leaving empty for further use
         """
-        pass
 
     def test_convert_datetime_to_str_long(self):
-        now_utc = datetime.now(timezone.utc)
+        now_utc = datetime.now(UTC)
         result = MiscUtils.convert_datetime_to_str_long(now_utc)
         assert result == now_utc.strftime(f"{constants.DATE_TIME_FORMATTER_STR}")
 
     def test_convert_datetime_to_str_short(self):
-        now_utc = datetime.now(timezone.utc)
+        now_utc = datetime.now(UTC)
         result = MiscUtils.convert_datetime_to_str_short(now_utc)
         assert result == now_utc.strftime(f"{constants.DATE_FORMATTER} {constants.TIME_FORMATTER}")
 
@@ -35,7 +33,7 @@ class TestMiscUtils:
 
     def test_get_current_date_time_str_long(self):
         result = MiscUtils().get_current_date_time_str_long()
-        now_utc = datetime.now(timezone.utc)
+        now_utc = datetime.now(UTC)
         assert result == now_utc.strftime(constants.DATE_TIME_FORMATTER_STR)
 
     def test_object(self):
@@ -48,7 +46,7 @@ class TestMiscUtils:
 
     def test_get_current_date_time(self):
         result = MiscUtils.get_current_date_time()
-        assert result.tzinfo == timezone.utc
+        assert result.tzinfo == UTC
         assert isinstance(result, datetime)
 
     def test_clear_screen(self):
@@ -76,8 +74,8 @@ class TestMiscUtils:
 
     def test_get_active_branch_name_valid_branch(self):
         # Test with valid git directory and branch reference
-        import tempfile
         import os
+        import tempfile
 
         with tempfile.TemporaryDirectory() as temp_dir:
             git_dir = os.path.join(temp_dir, ".git")
@@ -93,8 +91,8 @@ class TestMiscUtils:
 
     def test_get_active_branch_name_invalid_format(self):
         # Test with invalid HEAD file format (covers lines 59-61)
-        import tempfile
         import os
+        import tempfile
 
         with tempfile.TemporaryDirectory() as temp_dir:
             git_dir = os.path.join(temp_dir, ".git")
@@ -110,8 +108,8 @@ class TestMiscUtils:
 
     def test_user_choice_syntax_error(self):
         # Test SyntaxError handling in user_choice to cover lines 46-47
-        import unittest.mock
         import builtins
+        import unittest.mock
 
         original_input = builtins.input
         try:

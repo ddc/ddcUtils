@@ -1,8 +1,8 @@
 import os
-import tempfile
-from pathlib import Path
 import pytest
-from ddcUtils import constants, FileUtils
+import tempfile
+from ddcUtils import FileUtils, constants
+from pathlib import Path
 
 
 class TestFileUtils:
@@ -19,7 +19,6 @@ class TestFileUtils:
         """
         Leaving empty for further use
         """
-        pass
 
     def test_open_file(self):
         # nonexistent file
@@ -282,8 +281,8 @@ class TestFileUtils:
 
     def test_download_file_exception(self):
         # Test download with request exception
-        import unittest.mock
         import requests
+        import unittest.mock
 
         dst_file = os.path.join(self.test_files_dir, "test_download_fail.txt")
 
@@ -311,8 +310,8 @@ class TestFileUtils:
 
     def test_get_exe_binary_type_detailed(self):
         # Test different binary types with mock data
-        import unittest.mock
         import struct
+        import unittest.mock
 
         def create_mock_file(machine_code):
             # Create properly structured PE file data
@@ -415,8 +414,8 @@ class TestFileUtils:
 
     def test_gzip_cleanup_on_exception(self):
         # Test cleanup code in gzip exception handler to cover line 109
-        import unittest.mock
         import tempfile
+        import unittest.mock
 
         # Create a real input file
         with tempfile.NamedTemporaryFile(mode='w', delete=False) as f:
@@ -433,11 +432,10 @@ class TestFileUtils:
                 with open(filename, 'w') as f:
                     f.write("partial")
                 # Then raise an exception
-                raise IOError("Compression failed")
+                raise OSError("Compression failed")
 
-            with unittest.mock.patch('gzip.open', side_effect=mock_gzip_open):
-                with pytest.raises(IOError):
-                    FileUtils.gzip(input_file, output_dir)
+            with unittest.mock.patch('gzip.open', side_effect=mock_gzip_open), pytest.raises(IOError):
+                FileUtils.gzip(input_file, output_dir)
         finally:
             # Clean up
             if os.path.exists(input_file):

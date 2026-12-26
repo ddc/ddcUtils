@@ -1,11 +1,10 @@
 import logging
-from importlib.metadata import version
-from typing import Literal, NamedTuple
 from .conf_file_utils import ConfFileUtils
 from .file_utils import FileUtils
 from .misc_utils import MiscUtils, Object
 from .os_utils import OsUtils
-
+from importlib.metadata import version
+from typing import Literal, NamedTuple
 
 __all__ = (
     "ConfFileUtils",

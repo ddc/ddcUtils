@@ -1,8 +1,8 @@
 import os
-import tempfile
-from pathlib import Path
 import pytest
-from ddcUtils import constants, FileUtils
+import tempfile
+from ddcUtils import FileUtils, constants
+from pathlib import Path
 
 
 @pytest.mark.skipif(os.name != 'nt', reason="Windows-specific tests")
@@ -20,12 +20,11 @@ class TestFileUtilsWindows:
         """
         Leaving empty for further use
         """
-        pass
 
     def test_unzip_file_windows(self):
         # test unzip file on Windows with better cleanup
-        import tempfile
         import shutil
+        import tempfile
 
         # Create a unique temp directory for this test
         temp_dir = tempfile.mkdtemp(prefix="test_unzip_")
@@ -42,8 +41,8 @@ class TestFileUtilsWindows:
 
     def test_is_older_than_x_days_windows(self):
         # Create a temporary file and test on Windows
-        import tempfile
         import shutil
+        import tempfile
         from datetime import datetime, timedelta
 
         # Create a unique temp directory for this test

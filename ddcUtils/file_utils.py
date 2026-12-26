@@ -1,16 +1,16 @@
 import errno
 import gzip
 import os
+import requests
 import shutil
 import struct
 import subprocess
 import sys
 import zipfile
 from datetime import datetime, timedelta
+from ddcUtils.os_utils import OsUtils
 from pathlib import Path
 from zipfile import ZipFile
-import requests
-from ddcUtils.os_utils import OsUtils
 
 
 class FileUtils:
@@ -77,7 +77,7 @@ class FileUtils:
                     result = [Path(directory, f) for f in os.listdir(directory)]
                 result.sort(key=lambda p: p.stat().st_ctime)
             return tuple(result)
-        except OSError as e:
+        except (OSError, PermissionError) as e:
             sys.stderr.write(repr(e))
             raise e
 
@@ -103,7 +103,7 @@ class FileUtils:
                 with gzip.open(output_file, "wb") as fout:
                     fout.writelines(fin)
             return Path(output_file)
-        except (OSError, IOError) as e:
+        except (OSError, PermissionError) as e:
             sys.stderr.write(repr(e))
             if os.path.isfile(output_file):
                 os.remove(output_file)
@@ -124,7 +124,7 @@ class FileUtils:
             with ZipFile(file_path) as zipf:
                 zipf.extractall(out_path)
                 return zipf
-        except (OSError, zipfile.BadZipFile) as e:
+        except (OSError, PermissionError, zipfile.BadZipFile) as e:
             sys.stderr.write(repr(e))
             raise e
 
@@ -141,7 +141,7 @@ class FileUtils:
         try:
             shutil.copy(src_path, dst_path)
             return True
-        except OSError as e:
+        except (OSError, PermissionError, shutil.Error) as e:
             sys.stderr.write(repr(e))
             raise e
 
@@ -197,7 +197,7 @@ class FileUtils:
 
         try:
             shutil.copytree(src, dst, symlinks, ignore, dirs_exist_ok=True)
-        except IOError as e:
+        except OSError as e:
             sys.stderr.write(repr(e))
             raise e
         return True

@@ -44,7 +44,7 @@ class ConfFileUtils:
                 value = int(value)
             elif not value:
                 value = None
-        except (configparser.Error, ValueError, AttributeError) as e:
+        except (configparser.Error, ValueError, AttributeError, Exception) as e:
             sys.stderr.write(repr(e))
             value = None
         return value
@@ -98,7 +98,7 @@ class ConfFileUtils:
                     section_name = section.replace(" ", "_")
                     final_data[section_name] = {}
                 final_data = self._get_section_data(parser, section, final_data, mixed_values, True)
-        except (configparser.Error, OSError, UnicodeDecodeError) as e:
+        except (configparser.Error, OSError, UnicodeDecodeError, Exception) as e:
             sys.stderr.write(repr(e))
         return final_data
 
@@ -117,7 +117,7 @@ class ConfFileUtils:
         try:
             parser.read(file_path)
             final_data = self._get_section_data(parser, section, final_data)
-        except (configparser.Error, OSError, UnicodeDecodeError) as e:
+        except (configparser.Error, OSError, UnicodeDecodeError, Exception) as e:
             sys.stderr.write(repr(e))
         return final_data
 
